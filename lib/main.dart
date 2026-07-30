@@ -47,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _totalSaldo = prefs.getInt('total_saldo') ?? 0;
-      
+
       // Membaca list string JSON dan di-decode kembali ke List Map
       List<String>? dataStringList = prefs.getStringList('riwayat');
       if (dataStringList != null) {
@@ -137,7 +137,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 },
                 child: const Text('Simpan Pengeluaran'),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -164,13 +164,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 padding: const EdgeInsets.all(20.0),
                 child: Column(
                   children: [
-                    const Text('Sisa Uang Saku Saat Ini',
-                        style: TextStyle(color: Colors.white70, fontSize: 14)),
+                    const Text(
+                      'Sisa Uang Saku Saat Ini',
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       'Rp $_totalSaldo',
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
+                        color: Colors.white,
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     TextButton.icon(
@@ -179,9 +184,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _simpanDataLokal();
                       },
                       icon: const Icon(Icons.add_card, color: Colors.white),
-                      label: const Text('Isi Uang Saku (+Rp50.000)',
-                          style: TextStyle(color: Colors.white)),
-                    )
+                      label: const Text(
+                        'Isi Uang Saku (+Rp50.000)',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -189,15 +196,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 20),
             const Align(
               alignment: Alignment.centerLeft,
-              child: Text('Riwayat Pengeluaran',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text(
+                'Riwayat Pengeluaran',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(height: 10),
-            
+
             // DYNAMIC LISTVIEW
             Expanded(
               child: _riwayatPengeluaran.isEmpty
-                  ? const Center(child: Text('Belum ada pengeluaran hari ini. Hemat banget! 🎉'))
+                  ? const Center(
+                      child: Text('Belum ada pengeluaran hari ini. Hemat banget! 🎉'),
+                    )
                   : ListView.builder(
                       itemCount: _riwayatPengeluaran.length,
                       itemBuilder: (context, index) {
@@ -213,7 +224,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             trailing: Text(
                               '- Rp ${item['nominal']}',
                               style: const TextStyle(
-                                  color: Colors.red, fontWeight: FontWeight.bold),
+                                color: Colors.red,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         );
